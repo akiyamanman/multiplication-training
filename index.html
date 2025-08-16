@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>掛け算トレーニング (1-19)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>掛け算トレーニング</h1>
+        
+        <div id="setup-screen" class="setup-screen">
+            <h2>問題数を選択してください</h2>
+            <div class="problem-count-options">
+                <button class="count-option" data-count="10">10問</button>
+                <button class="count-option" data-count="20">20問</button>
+                <button class="count-option" data-count="30">30問</button>
+                <button class="count-option" data-count="50">50問</button>
+                <button class="count-option" data-count="100">100問</button>
+            </div>
+        </div>
+        
+        <div id="game-screen" class="game-screen" style="display: none;">
+            <div class="score-board">
+                <div class="score-item">
+                    <span>正解数: </span>
+                    <span id="correct-count">0</span>
+                </div>
+                <div class="score-item">
+                    <span>残り問題: </span>
+                    <span id="remaining-count">0</span>
+                </div>
+                <div class="score-item">
+                    <span>正答率: </span>
+                    <span id="accuracy">0%</span>
+                </div>
+            </div>
+            
+            <div class="problem-area">
+                <div id="problem" class="problem"></div>
+                <input type="number" id="answer-input" class="answer-input" placeholder="答えを入力" inputmode="numeric" pattern="[0-9]*" autofocus>
+                <button id="submit-btn" class="submit-btn">回答</button>
+            </div>
+            
+            <div id="feedback" class="feedback"></div>
+            
+            <div class="controls">
+                <button id="new-problem-btn" class="control-btn">スキップ</button>
+                <button id="reset-btn" class="control-btn">最初から</button>
+            </div>
+            
+            <div class="history">
+                <h3>履歴</h3>
+                <div id="history-list" class="history-list"></div>
+            </div>
+        </div>
+        
+        <div id="result-screen" class="result-screen" style="display: none;">
+            <h2>トレーニング完了！</h2>
+            <div class="final-score">
+                <div class="final-score-item">
+                    <span>最終スコア</span>
+                    <span id="final-correct">0</span> / <span id="final-total">0</span>
+                </div>
+                <div class="final-score-item">
+                    <span>正答率</span>
+                    <span id="final-accuracy">0%</span>
+                </div>
+            </div>
+            <button id="restart-btn" class="restart-btn">もう一度プレイ</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
